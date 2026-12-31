@@ -5,7 +5,7 @@ description: 把非显然的技术决策与踩坑经验结构化存进个人库�
 
 # Context Compounding
 
-个人库: `~/.pi/agent/context/`（单层目录，每条一个文件）。仓库只放指针 `docs/CONTEXT.md`。
+个人库: `~/.agent-context/`（单层目录，每条一个文件，所有 agent 共用一份）。仓库只放指针 `docs/CONTEXT.md`。
 
 ## 触发
 
@@ -16,8 +16,8 @@ description: 把非显然的技术决策与踩坑经验结构化存进个人库�
 ## 检索
 
 ```bash
-rg -n '^# ' ~/.pi/agent/context/              # 列出所有条目（标题即一句摘要）
-rg -n -i <关键词> ~/.pi/agent/context/         # 按关键词找
+rg -n '^# ' ~/.agent-context/              # 列出所有条目（标题即一句摘要）
+rg -n -i <关键词> ~/.agent-context/         # 按关键词找
 ```
 
 ## 写入
@@ -38,7 +38,7 @@ Repo: <仓库名>   # 跨仓库通用写 all
 同时在当前仓库 `docs/CONTEXT.md` 追加一行：
 
 ```
-<一句结论> — ~/.pi/agent/context/<file>.md
+<一句结论> — ~/.agent-context/<file>.md
 ```
 
 ## 自检
