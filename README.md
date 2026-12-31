@@ -1,14 +1,16 @@
 # context-compounding
 
-通用 agent skill：任何 LLM agent 读 `SKILL.md` 即可使用，不依赖特定 agent（pi / Claude Code / 其他支持 `SKILL.md` 的工具）。个人库固定为 `~/.agent-context/`，跨 agent、跨仓库共用一份。
+A portable agent skill. Any LLM agent can read `SKILL.md` and use it. The skill does not depend on a specific agent.
 
-装进你的 agent 的 skills 目录（示例路径按你的 agent 替换）：
+The personal store is `~/.agent-context/`. All agents and all repositories share the same store.
+
+Install the skill in the skills directory of your agent. Replace the example path with the path of your agent.
 
 ```bash
-# 类 Unix
+# Unix-like
 ln -s "$PWD" ~/.claude/skills/context-compounding
 # Windows
 mklink /J "%USERPROFILE%\.claude\skills\context-compounding" "D:\Projects\github\xiaoshaoning\context_skill"
 ```
 
-自检：`bash check.sh`
+Check the store: `bash check.sh`

@@ -1,17 +1,18 @@
 #!/usr/bin/env bash
-# 校验个人库条目格式，以及当前仓库 docs/CONTEXT.md 的指针是否有效。
+# Check the format of the entries in the personal store.
+# Also check that each pointer in docs/CONTEXT.md refers to an existing file.
 set -u
 DIR="${CTX_DIR:-$HOME/.agent-context}"
 fail=0
 
-if [ ! -d "$DIR" ]; then echo "SKIP: $DIR 不存在"; exit 0; fi
+if [ ! -d "$DIR" ]; then echo "SKIP: $DIR does not exist"; exit 0; fi
 shopt -s nullglob
 files=("$DIR"/*.md)
-if [ ${#files[@]} -eq 0 ]; then echo "SKIP: $DIR 里没有条目"; exit 0; fi
+if [ ${#files[@]} -eq 0 ]; then echo "SKIP: no entries in $DIR"; exit 0; fi
 
 for f in "${files[@]}"; do
-  for pat in '^# ' '^Repo: ' '决策/教训' '为什么' '何时作废' '出处'; do
-    grep -q "$pat" "$f" || { echo "FAIL: $(basename "$f") 缺 $pat"; fail=1; }
+  for pat in '^# ' '^Repo: ' 'Decision/lesson' 'Reason' 'Obsolete when' 'Source'; do
+    grep -q "$pat" "$f" || { echo "FAIL: $(basename "$f") has no $pat"; fail=1; }
   done
 done
 
@@ -20,11 +21,11 @@ if [ -f docs/CONTEXT.md ]; then
     case "$line" in
       *"~/.agent-context/"*)
         p="${line##*— }"; p="${p//\~/$HOME}"
-        [ -f "$p" ] || { echo "FAIL: docs/CONTEXT.md 指针失效: $line"; fail=1; }
+        [ -f "$p" ] || { echo "FAIL: docs/CONTEXT.md has a broken pointer: $line"; fail=1; }
         ;;
     esac
   done < docs/CONTEXT.md
 fi
 
-[ $fail -eq 0 ] && echo "PASS: ${#files[@]} 条记录格式正确"
+[ $fail -eq 0 ] && echo "PASS: ${#files[@]} entries have the correct format"
 exit $fail
